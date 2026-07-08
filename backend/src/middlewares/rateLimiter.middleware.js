@@ -16,8 +16,8 @@ const rateLimiter = rateLimit({
 
 // Stricter limiter for auth routes
 const authRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 50,
+  windowMs: parseInt(process.env.AUTH_RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
+  max: parseInt(process.env.AUTH_RATE_LIMIT_MAX) || 500,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
