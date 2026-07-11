@@ -262,7 +262,7 @@ export default function OnboardingDetail() {
             const Icon = cfg.icon;
             const isLast = idx === stages.length - 1;
 
-            const canAdvance = isHRManager() && ['PENDING', 'IN_PROGRESS'].includes(stage.status) && stage.stageNumber !== 7;
+            const canAdvance = isHRManager() && ['PENDING', 'IN_PROGRESS'].includes(stage.status);
             const canFail    = isHRManager() && ['IN_PROGRESS', 'PENDING'].includes(stage.status) && stage.stageNumber !== 1;
             const canRetry   = isHRManager() && stage.status === 'FAILED';
 
